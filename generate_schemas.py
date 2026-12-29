@@ -188,14 +188,20 @@ def xsd_type_to_openapi(type_obj):
     return base[0], base[1], enums
 
 
-def attr_schema(attr: XsdAttribute) -> dict:
-    """Build an OpenAPI property dict for a single XSD attribute."""
-    oa_type, oa_format, enums = xsd_type_to_openapi(attr.type)
+def simple_schema(type_obj) -> dict:
+    """Build a schema for an atomic value or the text of an element."""
+    oa_type, oa_format, enums = xsd_type_to_openapi(type_obj)
     prop = {"type": oa_type}
     if oa_format:
         prop["format"] = oa_format
     if enums:
         prop["enum"] = enums
+    return prop
+
+
+def attr_schema(attr: XsdAttribute) -> dict:
+    """Build an OpenAPI property dict for a single XSD attribute."""
+    prop = simple_schema(attr.type)
     if attr.use != "required" and hasattr(attr, "default") and attr.default is not None:
         prop["default"] = attr.default
     prop["xml"] = {"attribute": True}
@@ -217,22 +223,16 @@ def element_schema(el: XsdElement, schema: xmlschema.XMLSchema,
 
     # ── Simple / atomic type (xs:string, xs:integer, …) ──────────────────────
     if t.is_simple():
-        oa_type, oa_format, enums = xsd_type_to_openapi(t)
-        prop: dict = {"type": oa_type}
-        if oa_format:
-            prop["format"] = oa_format
-        if enums:
-            prop["enum"] = enums
-        return prop
+        return simple_schema(t)
 
     # ── Mixed-content complex type (text content + optional attrs) ───────────
-    if t.mixed:
+    if t.mixed or t.has_simple_content():
+        text = simple_schema(t.content) if t.has_simple_content() else {"type": "string"}
         attrs = dict(t.attributes)
         if not attrs:
-            # Pure text container, no attributes
-            return {"type": "string"}
+            return text
         # Text + attributes  →  object with _text + attribute properties
-        props: dict = {"_text": {"type": "string"}}
+        props: dict = {"_text": text}
         required = []
         for aname, attr in attrs.items():
             props[aname] = attr_schema(attr)
@@ -258,24 +258,26 @@ def element_schema(el: XsdElement, schema: xmlschema.XMLSchema,
     required_props: list = []
     array_item_names: set = set()  # track names already added as arrays
 
-    # Children (sequence / choice elements)
-    try:
-        children = list(t.content) if hasattr(t, "content") and t.content is not None else []
-    except TypeError:
-        children = []
+    # Walk nested sequences and choices, including groups that repeat even
+    # when each alternative occurs only once within a group.
+    group = t.model_group
+    children = group.iter_elements() if group is not None else ()
     for child in children:
         if not isinstance(child, XsdElement):
             continue
         if child.name is None:
             continue
         cname = child.local_name
-        is_array = child.max_occurs is None or child.max_occurs > 1
+        max_occurs = group.overall_max_occurs(child)
+        min_occurs = group.overall_min_occurs(child)
+        is_array = max_occurs is None or max_occurs > 1
 
         if is_array and cname in array_item_names:
             continue  # already added
 
-        # If child element is a top-level schema element, use $ref
-        if cname in schema.elements and cname != el.local_name:
+        # A locally declared Person (e.g. in Membership) can have a
+        # different type from the global element with the same name.
+        if cname in schema.elements and child.type is schema.elements[cname].type:
             item_schema: dict = {"$ref": f"#/components/schemas/{cname}"}
         else:
             item_schema = element_schema(child, schema, visited)
@@ -287,12 +289,15 @@ def element_schema(el: XsdElement, schema: xmlschema.XMLSchema,
                 "items": item_schema,
                 "xml": {"name": cname, "wrapped": False},
             }
+            if min_occurs > 0:
+                prop["minItems"] = min_occurs
         else:
             prop = item_schema
 
         properties[cname] = prop
 
-        if child.min_occurs and child.min_occurs > 0 and not is_array:
+        # A required choice does not make each alternative required.
+        if min_occurs > 0:
             required_props.append(cname)
 
     # XML attributes
@@ -311,7 +316,8 @@ def element_schema(el: XsdElement, schema: xmlschema.XMLSchema,
 
 def quote_str(s: str) -> str:
     """Single-quote a YAML string value if it needs quoting."""
-    if re.search(r"[:{}\[\],#&*?|<>=!%@`]", s) or s in ("true", "false", "null", "~"):
+    if (re.search(r"[:{}\[\],#&*?|<>=!%@`]", s) or s in ("true", "false", "null", "~")
+            or re.fullmatch(r"[+-]?\d+\.\d+", s)):
         return f"'{s}'"
     return s
 
@@ -354,6 +360,115 @@ def to_yaml(obj, indent: int = 0) -> str:
         return str(obj)
 
 
+def iof_schemas() -> dict:
+    """Describe common fields of the IOF XML 3.0 messages used by Eventor."""
+    namespace = "http://www.orienteering.org/datastandard/3.0"
+    standard = "https://github.com/international-orienteering-federation/datastandard-v3"
+    string = {"type": "string"}
+    integer = {"type": "integer"}
+    seconds = {"type": "number", "format": "double"}
+    timestamp = {"type": "string", "format": "date-time"}
+    attribute = {"type": "string", "xml": {"attribute": True}}
+    extensions = {"$ref": "#/components/schemas/EventorExtensions"}
+
+    def ref(name):
+        return {"$ref": f"#/components/schemas/IOF{name}"}
+
+    def repeated(name, item=None):
+        return {"type": "array", "items": item or ref(name),
+                "xml": {"name": name, "wrapped": False}}
+
+    schemas = {}
+
+    def add(name, properties, required=(), message=False, xml_name=None):
+        component = {"type": "object", "xml": {"name": xml_name or name}}
+        if message:
+            component["xml"]["namespace"] = namespace
+            component["externalDocs"] = {"url": standard}
+            properties = {
+                "iofVersion": {**attribute, "enum": ["3.0"]},
+                "createTime": {**timestamp, "xml": {"attribute": True}},
+                "creator": attribute,
+                **properties,
+            }
+            required = ("iofVersion", *required)
+        component["properties"] = properties
+        if required:
+            component["required"] = list(required)
+        schemas[f"IOF{name}"] = component
+
+    add("EventList", {"Event": repeated("Event")}, message=True)
+    add("OrganisationList", {"Organisation": repeated("Organisation")}, message=True)
+    add("Id", {"_text": string, "type": attribute})
+    add("Organisation", {"Id": ref("Id"), "Name": string, "ShortName": string}, ["Name"])
+    date_time = {"type": "object", "required": ["Date"], "properties": {
+        "Date": {"type": "string", "format": "date"}, "Time": string,
+    }}
+    add("Event", {
+        "Id": ref("Id"), "Name": string, "StartTime": date_time, "EndTime": date_time,
+        "Race": repeated("Race"),
+        "Extensions": extensions,
+    }, ["Name"])
+    add("Race", {
+        "RaceNumber": integer, "Name": string, "StartTime": date_time, "EndTime": date_time,
+        "Discipline": repeated("Discipline", string),
+        "Extensions": extensions,
+    }, ["RaceNumber", "Name"])
+    add("Class", {"Id": ref("Id"), "Name": string, "ShortName": string}, ["Name"])
+    add("Person", {
+        "Id": repeated("Id"),
+        "Name": {"type": "object", "properties": {"Family": string, "Given": string},
+                 "required": ["Family", "Given"]},
+    }, ["Name"])
+    add("SplitTime", {
+        "ControlCode": string, "Time": seconds,
+        "status": {**attribute, "enum": ["OK", "Missing", "Additional"]},
+    }, ["ControlCode"])
+    for kind in ("Start", "Result"):
+        is_result = kind == "Result"
+        message = {"Event": ref("Event"), f"Class{kind}": repeated(f"Class{kind}")}
+        race = {"raceNumber": {**integer, "xml": {"attribute": True}},
+                "BibNumber": string, "StartTime": timestamp}
+        if is_result:
+            message["status"] = {**attribute, "enum": ["Complete", "Delta", "Snapshot"]}
+            race.update({
+                "FinishTime": timestamp, "Time": seconds, "TimeBehind": seconds,
+                "Position": integer, "Status": string, "SplitTime": repeated("SplitTime"),
+            })
+        add(f"{kind}List", message, ["Event"], message=True)
+        add(f"Class{kind}", {
+            "Class": ref("Class"), f"Person{kind}": repeated(f"Person{kind}"),
+            f"Team{kind}": repeated(f"Team{kind}"),
+        }, ["Class"])
+        add(f"Team{kind}", {
+            "Name": string, "Organisation": repeated("Organisation"),
+            "BibNumber": string, f"TeamMember{kind}": repeated(f"TeamMember{kind}"),
+        }, ["Name"] if is_result else [])
+        times = repeated(kind)
+        if not is_result:
+            times["minItems"] = 1
+        person = {"Person": ref("Person"), "Organisation": ref("Organisation"), kind: times}
+        add(f"Person{kind}", person, ["Person"] if is_result else ["Start"])
+        add(kind, race, ["Status"] if is_result else [])
+
+        # A relay runner can have multiple positions and time differences
+        # (e.g. one for the leg and one for the course).
+        member_race = {"Leg": integer, "LegOrder": integer, **race}
+        if is_result:
+            for key in ("TimeBehind", "Position"):
+                member_race[key] = repeated(key, {
+                    "type": "object", "xml": {"name": key},
+                    "properties": {"_text": race[key], "type": attribute},
+                    "required": ["type"],
+                })
+        member = f"TeamMemberRace{kind}"
+        add(member, member_race, ["Status"] if is_result else [], xml_name=kind)
+        add(f"TeamMember{kind}", {
+            **person, kind: {**times, "items": ref(member)},
+        }, [] if is_result else ["Start"])
+    return schemas
+
+
 def generate_schemas(xsd_path: str = "schema.xsd") -> str:
     schema = xmlschema.XMLSchema(xsd_path)
 
@@ -366,6 +481,7 @@ def generate_schemas(xsd_path: str = "schema.xsd") -> str:
         lines.append(yaml_body)
 
     lines.append(EXTRA_SCHEMAS_YAML.rstrip("\n"))
+    lines.append(to_yaml(iof_schemas(), indent=2))
     return "\n".join(lines)
 
 

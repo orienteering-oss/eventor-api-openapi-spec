@@ -132,7 +132,14 @@ components:
         Value:
           type: array
           items:
-            $ref: '#/components/schemas/Value'
+            type: object
+            properties:
+              _text:
+                type: string
+              default:
+                type: boolean
+                xml:
+                  attribute: true
           xml:
             name: Value
             wrapped: false
@@ -186,6 +193,8 @@ components:
           items:
             type: object
             properties:
+              _text:
+                type: string
               activityAttributeId:
                 type: integer
                 xml:
@@ -221,6 +230,10 @@ components:
       properties:
         AddressType:
           $ref: '#/components/schemas/AddressType'
+        CountryId:
+          $ref: '#/components/schemas/CountryId'
+        Country:
+          $ref: '#/components/schemas/Country'
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
@@ -269,6 +282,14 @@ components:
     AllocationControl:
       type: object
       properties:
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
         AllocationControlType:
           $ref: '#/components/schemas/AllocationControlType'
       required:
@@ -352,6 +373,10 @@ components:
           $ref: '#/components/schemas/Name'
         ClassShortName:
           $ref: '#/components/schemas/ClassShortName'
+        ClassTypeId:
+          $ref: '#/components/schemas/ClassTypeId'
+        ClassType:
+          $ref: '#/components/schemas/ClassType'
         ParentOrganisation:
           $ref: '#/components/schemas/ParentOrganisation'
         ModifyDate:
@@ -418,6 +443,20 @@ components:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
           $ref: '#/components/schemas/ModifiedBy'
+        BaseClassId:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseClassId'
+          xml:
+            name: BaseClassId
+            wrapped: false
+        BaseClass:
+          type: array
+          items:
+            $ref: '#/components/schemas/BaseClass'
+          xml:
+            name: BaseClass
+            wrapped: false
       required:
         - BaseClassGroupId
         - Name
@@ -619,6 +658,14 @@ components:
         name: ChampionshipResultlistId
     ChampionshipResults:
       type: object
+      properties:
+        ChampionshipResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChampionshipResult'
+          xml:
+            name: ChampionshipResult
+            wrapped: false
       xml:
         name: ChampionshipResults
     ChampionshipType:
@@ -635,6 +682,28 @@ components:
         name: ChampionshipType
     Championships:
       type: object
+      properties:
+        ChampionshipId:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChampionshipId'
+          xml:
+            name: ChampionshipId
+            wrapped: false
+        Championship:
+          type: array
+          items:
+            $ref: '#/components/schemas/Championship'
+          xml:
+            name: Championship
+            wrapped: false
+        ChampionshipType:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChampionshipType'
+          xml:
+            name: ChampionshipType
+            wrapped: false
       xml:
         name: Championships
     ClassCompetitorCount:
@@ -676,6 +745,10 @@ components:
     ClassEntryFee:
       type: object
       properties:
+        EntryFeeId:
+          $ref: '#/components/schemas/EntryFeeId'
+        EntryFee:
+          $ref: '#/components/schemas/EntryFee'
         Sequence:
           $ref: '#/components/schemas/Sequence'
         EventRaceId:
@@ -694,6 +767,14 @@ components:
       properties:
         ClassRaceInfoId:
           $ref: '#/components/schemas/ClassRaceInfoId'
+        EventRaceId:
+          $ref: '#/components/schemas/EventRaceId'
+        EventRace:
+          $ref: '#/components/schemas/EventRace'
+        EventClassId:
+          $ref: '#/components/schemas/EventClassId'
+        EventClass:
+          $ref: '#/components/schemas/EventClass'
         Name:
           $ref: '#/components/schemas/Name'
         CourseLength:
@@ -791,6 +872,24 @@ components:
     ClassResult:
       type: object
       properties:
+        EventClassId:
+          $ref: '#/components/schemas/EventClassId'
+        EventClass:
+          $ref: '#/components/schemas/EventClass'
+        PersonResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/PersonResult'
+          xml:
+            name: PersonResult
+            wrapped: false
+        TeamResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamResult'
+          xml:
+            name: TeamResult
+            wrapped: false
         numberOfEntries:
           type: string
           xml:
@@ -808,6 +907,24 @@ components:
     ClassStart:
       type: object
       properties:
+        EventClassId:
+          $ref: '#/components/schemas/EventClassId'
+        EventClass:
+          $ref: '#/components/schemas/EventClass'
+        PersonStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/PersonStart'
+          xml:
+            name: PersonStart
+            wrapped: false
+        TeamStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamStart'
+          xml:
+            name: TeamStart
+            wrapped: false
         numberOfEntries:
           type: string
           xml:
@@ -869,6 +986,14 @@ components:
       properties:
         CompetitorId:
           $ref: '#/components/schemas/CompetitorId'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
         PreSelectedClass:
           type: array
           items:
@@ -883,6 +1008,10 @@ components:
           xml:
             name: CCard
             wrapped: false
+        DisciplineId:
+          $ref: '#/components/schemas/DisciplineId'
+        Discipline:
+          $ref: '#/components/schemas/Discipline'
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
@@ -984,12 +1113,19 @@ components:
       type: object
       properties:
         Address:
-          $ref: '#/components/schemas/Address'
+          type: array
+          items:
+            $ref: '#/components/schemas/Address'
+          xml:
+            name: Address
+            wrapped: false
         Tele:
-          $ref: '#/components/schemas/Tele'
-      required:
-        - Address
-        - Tele
+          type: array
+          items:
+            $ref: '#/components/schemas/Tele'
+          xml:
+            name: Tele
+            wrapped: false
       xml:
         name: ContactData
     ControlCode:
@@ -1074,6 +1210,11 @@ components:
         name: CreateDate
     CreatedBy:
       type: object
+      properties:
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
       xml:
         name: CreatedBy
     Data:
@@ -1255,9 +1396,10 @@ components:
               Id:
                 type: integer
               Name:
-                $ref: '#/components/schemas/Name'
+                type: string
               StartTime:
-                $ref: '#/components/schemas/StartTime'
+                type: string
+                format: date-time
               EndTime:
                 type: string
                 format: date-time
@@ -1268,7 +1410,7 @@ components:
                 type: number
                 format: double
               Address:
-                $ref: '#/components/schemas/Address'
+                type: string
               Municipality:
                 type: string
               Region:
@@ -1286,7 +1428,7 @@ components:
               Included:
                 type: string
               OrganisationId:
-                $ref: '#/components/schemas/OrganisationId'
+                type: integer
               TargetGroup:
                 type: string
               Contents:
@@ -1319,12 +1461,52 @@ components:
       properties:
         EntryId:
           $ref: '#/components/schemas/EntryId'
+        Competitor:
+          $ref: '#/components/schemas/Competitor'
+        TeamName:
+          $ref: '#/components/schemas/TeamName'
+        TeamContact:
+          $ref: '#/components/schemas/TeamContact'
+        TeamCompetitor:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamCompetitor'
+          xml:
+            name: TeamCompetitor
+            wrapped: false
+        OrganisationId:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrganisationId'
+          xml:
+            name: OrganisationId
+            wrapped: false
+        ResponsibleOrganisationId:
+          $ref: '#/components/schemas/ResponsibleOrganisationId'
         EntryClass:
           type: array
           items:
             $ref: '#/components/schemas/EntryClass'
           xml:
             name: EntryClass
+            wrapped: false
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
+        EventRaceId:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventRaceId'
+          xml:
+            name: EventRaceId
+            wrapped: false
+        EventRace:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventRace'
+          xml:
+            name: EventRace
             wrapped: false
         BibNumber:
           $ref: '#/components/schemas/BibNumber'
@@ -1377,10 +1559,6 @@ components:
           type: string
           xml:
             attribute: true
-      required:
-        - ClassShortName
-        - EventClass
-        - EventClassId
       xml:
         name: EntryClass
     EntryClassId:
@@ -1401,6 +1579,10 @@ components:
     EntryEntryFee:
       type: object
       properties:
+        EntryFeeId:
+          $ref: '#/components/schemas/EntryFeeId'
+        EntryFee:
+          $ref: '#/components/schemas/EntryFee'
         Sequence:
           $ref: '#/components/schemas/Sequence'
         eventRaceId:
@@ -1525,6 +1707,42 @@ components:
           $ref: '#/components/schemas/EventId'
         Name:
           $ref: '#/components/schemas/Name'
+        EventClassificationId:
+          $ref: '#/components/schemas/EventClassificationId'
+        EventClassification:
+          $ref: '#/components/schemas/EventClassification'
+        EventStatusId:
+          $ref: '#/components/schemas/EventStatusId'
+        EventStatus:
+          $ref: '#/components/schemas/EventStatus'
+        EventAttributeId:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventAttributeId'
+          xml:
+            name: EventAttributeId
+            wrapped: false
+        EventAttribute:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventAttribute'
+          xml:
+            name: EventAttribute
+            wrapped: false
+        DisciplineId:
+          type: array
+          items:
+            $ref: '#/components/schemas/DisciplineId'
+          xml:
+            name: DisciplineId
+            wrapped: false
+        Discipline:
+          type: array
+          items:
+            $ref: '#/components/schemas/Discipline'
+          xml:
+            name: Discipline
+            wrapped: false
         StartDate:
           $ref: '#/components/schemas/StartDate'
         FinishDate:
@@ -1549,6 +1767,27 @@ components:
           $ref: '#/components/schemas/Championships'
         Resultlists:
           $ref: '#/components/schemas/Resultlists'
+        EventClass:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventClass'
+          xml:
+            name: EventClass
+            wrapped: false
+        ClassType:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassType'
+          xml:
+            name: ClassType
+            wrapped: false
+        ClassTypeId:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassTypeId'
+          xml:
+            name: ClassTypeId
+            wrapped: false
         EntryBreak:
           type: array
           items:
@@ -1603,6 +1842,20 @@ components:
             $ref: '#/components/schemas/PunchingUnitType'
           xml:
             name: PunchingUnitType
+            wrapped: false
+        EventPunchingSystemId:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventPunchingSystemId'
+          xml:
+            name: EventPunchingSystemId
+            wrapped: false
+        EventPunchingSystem:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventPunchingSystem'
+          xml:
+            name: EventPunchingSystem
             wrapped: false
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
@@ -1713,6 +1966,18 @@ components:
           $ref: '#/components/schemas/ClassShortName'
         EventClassStatus:
           $ref: '#/components/schemas/EventClassStatus'
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
+        ClassTypeId:
+          $ref: '#/components/schemas/ClassTypeId'
+        ClassType:
+          $ref: '#/components/schemas/ClassType'
+        BaseClassId:
+          $ref: '#/components/schemas/BaseClassId'
+        BaseClass:
+          $ref: '#/components/schemas/BaseClass'
         ExternalId:
           $ref: '#/components/schemas/ExternalId'
         ClassEntryFee:
@@ -1729,10 +1994,28 @@ components:
           xml:
             name: PunchingUnitType
             wrapped: false
+        RacePunchingUnitId:
+          $ref: '#/components/schemas/RacePunchingUnitId'
+        RacePunchingUnit:
+          $ref: '#/components/schemas/RacePunchingUnit'
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
           $ref: '#/components/schemas/ModifiedBy'
+        ClassRaceInfo:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassRaceInfo'
+          xml:
+            name: ClassRaceInfo
+            wrapped: false
+        ClassRaceInfoId:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClassRaceInfoId'
+          xml:
+            name: ClassRaceInfoId
+            wrapped: false
         HashTableEntry:
           type: array
           items:
@@ -1892,6 +2175,22 @@ components:
       properties:
         EventOfficialId:
           $ref: '#/components/schemas/EventOfficialId'
+        RoleType:
+          $ref: '#/components/schemas/RoleType'
+        RoleTypeId:
+          $ref: '#/components/schemas/RoleTypeId'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
+        EventRaceId:
+          $ref: '#/components/schemas/EventRaceId'
+        EventRace:
+          $ref: '#/components/schemas/EventRace'
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
@@ -1947,10 +2246,18 @@ components:
       properties:
         EventRaceId:
           $ref: '#/components/schemas/EventRaceId'
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
         Name:
           $ref: '#/components/schemas/Name'
         RaceDate:
           $ref: '#/components/schemas/RaceDate'
+        RaceStatusId:
+          $ref: '#/components/schemas/RaceStatusId'
+        RaceStatus:
+          $ref: '#/components/schemas/RaceStatus'
         EventOfficial:
           type: array
           items:
@@ -1972,7 +2279,7 @@ components:
             EventDate:
               type: string
             Name:
-              $ref: '#/components/schemas/Name'
+              type: string
             EventName:
               type: string
             SuperEventName:
@@ -2083,7 +2390,48 @@ components:
         Event:
           type: array
           items:
-            $ref: '#/components/schemas/Event'
+            type: object
+            properties:
+              Race:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    Link:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          _text:
+                            type: string
+                          type:
+                            type: string
+                            xml:
+                              attribute: true
+                        required:
+                          - type
+                      xml:
+                        name: Link
+                        wrapped: false
+                      minItems: 1
+                    id:
+                      type: integer
+                      xml:
+                        attribute: true
+                  required:
+                    - Link
+                    - id
+                xml:
+                  name: Race
+                  wrapped: false
+                minItems: 1
+              id:
+                type: integer
+                xml:
+                  attribute: true
+            required:
+              - Race
+              - id
           xml:
             name: Event
             wrapped: false
@@ -2180,7 +2528,7 @@ components:
                 type: number
                 format: double
               Data:
-                $ref: '#/components/schemas/Data'
+                type: string
             required:
               - EntityId
               - EntityType
@@ -2319,15 +2667,16 @@ components:
               Id:
                 type: integer
               EventId:
-                $ref: '#/components/schemas/EventId'
+                type: integer
               EventRaceId:
-                $ref: '#/components/schemas/EventRaceId'
+                type: integer
               RaceNumber:
                 type: integer
               EventName:
                 type: string
               StartTime:
-                $ref: '#/components/schemas/StartTime'
+                type: string
+                format: date-time
               EndTime:
                 type: string
                 format: date-time
@@ -2491,6 +2840,11 @@ components:
         name: MergedPersonList
     ModifiedBy:
       type: object
+      properties:
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
       xml:
         name: ModifiedBy
     ModifyDate:
@@ -2522,13 +2876,15 @@ components:
           $ref: '#/components/schemas/CountryId'
         Country:
           $ref: '#/components/schemas/Country'
-      required:
-        - Country
-        - CountryId
       xml:
         name: Nationality
     OrderedBy:
       type: object
+      properties:
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
       xml:
         name: OrderedBy
     OrderedDate:
@@ -2553,6 +2909,14 @@ components:
           $ref: '#/components/schemas/ShortName'
         MediaName:
           $ref: '#/components/schemas/MediaName'
+        OrganisationTypeId:
+          $ref: '#/components/schemas/OrganisationTypeId'
+        OrganisationType:
+          $ref: '#/components/schemas/OrganisationType'
+        CountryId:
+          $ref: '#/components/schemas/CountryId'
+        Country:
+          $ref: '#/components/schemas/Country'
         Address:
           type: array
           items:
@@ -2583,6 +2947,10 @@ components:
           xml:
             name: OrganisationOfficial
             wrapped: false
+        OrganisationStatusId:
+          $ref: '#/components/schemas/OrganisationStatusId'
+        OrganisationStatus:
+          $ref: '#/components/schemas/OrganisationStatus'
         CreateDate:
           $ref: '#/components/schemas/CreateDate'
         MemberToDate:
@@ -2653,7 +3021,21 @@ components:
             type: object
             properties:
               Organisation:
-                $ref: '#/components/schemas/Organisation'
+                type: object
+                properties:
+                  Id:
+                    type: integer
+                  Name:
+                    type: string
+                  ShortName:
+                    type: string
+                  MediaName:
+                    type: string
+                required:
+                  - Id
+                  - MediaName
+                  - Name
+                  - ShortName
               Membership:
                 type: array
                 items:
@@ -2669,7 +3051,7 @@ components:
                         Id:
                           type: integer
                         Name:
-                          $ref: '#/components/schemas/Name'
+                          type: string
                         groupMembership:
                           type: boolean
                           default: 'false'
@@ -2679,7 +3061,26 @@ components:
                         - Id
                         - Name
                     Person:
-                      $ref: '#/components/schemas/Person'
+                      type: object
+                      properties:
+                        Id:
+                          type: integer
+                        FirstName:
+                          type: string
+                        LastName:
+                          type: string
+                        BirthDate:
+                          type: string
+                          format: date-time
+                        Sex:
+                          type: string
+                          enum:
+                            - Male
+                            - Female
+                      required:
+                        - FirstName
+                        - Id
+                        - LastName
                     AppliedTime:
                       type: string
                       format: date-time
@@ -2726,6 +3127,10 @@ components:
       properties:
         RoleType:
           $ref: '#/components/schemas/RoleType'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
       required:
         - RoleType
       xml:
@@ -2733,6 +3138,10 @@ components:
     OrganisationServiceRequest:
       type: object
       properties:
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
         ServiceRequest:
           type: array
           items:
@@ -2813,6 +3222,24 @@ components:
     Organiser:
       type: object
       properties:
+        OrganisationId:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrganisationId'
+          xml:
+            name: OrganisationId
+            wrapped: false
+        Organisation:
+          type: array
+          items:
+            $ref: '#/components/schemas/Organisation'
+          xml:
+            name: Organisation
+            wrapped: false
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
@@ -2852,9 +3279,6 @@ components:
           $ref: '#/components/schemas/EventId'
         Event:
           $ref: '#/components/schemas/Event'
-      required:
-        - Event
-        - EventId
       xml:
         name: ParentEvent
     ParentOrganisation:
@@ -2864,9 +3288,6 @@ components:
           $ref: '#/components/schemas/OrganisationId'
         Organisation:
           $ref: '#/components/schemas/Organisation'
-      required:
-        - Organisation
-        - OrganisationId
       xml:
         name: ParentOrganisation
     ParentOrganisationType:
@@ -2876,9 +3297,6 @@ components:
           $ref: '#/components/schemas/OrganisationTypeId'
         OrganisationType:
           $ref: '#/components/schemas/OrganisationType'
-      required:
-        - OrganisationType
-        - OrganisationTypeId
       xml:
         name: ParentOrganisationType
     Password:
@@ -2912,6 +3330,10 @@ components:
             wrapped: false
         Nationality:
           $ref: '#/components/schemas/Nationality'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
         Role:
           type: array
           items:
@@ -2991,13 +3413,31 @@ components:
           xml:
             name: Given
             wrapped: false
+          minItems: 1
       required:
         - Family
+        - Given
       xml:
         name: PersonName
     PersonResult:
       type: object
       properties:
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
+        CountryId:
+          $ref: '#/components/schemas/CountryId'
+        Country:
+          $ref: '#/components/schemas/Country'
+        ResultId:
+          $ref: '#/components/schemas/ResultId'
+        Result:
+          $ref: '#/components/schemas/Result'
         RaceResult:
           type: array
           items:
@@ -3010,6 +3450,10 @@ components:
     PersonServiceRequest:
       type: object
       properties:
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
         ServiceRequest:
           type: array
           items:
@@ -3017,6 +3461,9 @@ components:
           xml:
             name: ServiceRequest
             wrapped: false
+          minItems: 1
+      required:
+        - ServiceRequest
       xml:
         name: PersonServiceRequest
     PersonServiceRequestList:
@@ -3033,6 +3480,28 @@ components:
         name: PersonServiceRequestList
     PersonStart:
       type: object
+      properties:
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
+        CountryId:
+          $ref: '#/components/schemas/CountryId'
+        Country:
+          $ref: '#/components/schemas/Country'
+        Start:
+          $ref: '#/components/schemas/Start'
+        RaceStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/RaceStart'
+          xml:
+            name: RaceStart
+            wrapped: false
       xml:
         name: PersonStart
     Point:
@@ -3068,10 +3537,6 @@ components:
           type: string
           xml:
             attribute: true
-      required:
-        - BaseClass
-        - BaseClassId
-        - ClassShortName
       xml:
         name: PreSelectedClass
     PunchingUnitType:
@@ -3138,11 +3603,24 @@ components:
         name: RacePunchingUnits
     RaceResult:
       type: object
+      properties:
+        EventRaceId:
+          $ref: '#/components/schemas/EventRaceId'
+        EventRace:
+          $ref: '#/components/schemas/EventRace'
+        ResultId:
+          $ref: '#/components/schemas/ResultId'
+        Result:
+          $ref: '#/components/schemas/Result'
       xml:
         name: RaceResult
     RaceStart:
       type: object
       properties:
+        EventRaceId:
+          $ref: '#/components/schemas/EventRaceId'
+        EventRace:
+          $ref: '#/components/schemas/EventRace'
         Start:
           $ref: '#/components/schemas/Start'
       required:
@@ -3194,6 +3672,20 @@ components:
           $ref: '#/components/schemas/StartNumber'
         BibNumber:
           $ref: '#/components/schemas/BibNumber'
+        CCardId:
+          type: array
+          items:
+            $ref: '#/components/schemas/CCardId'
+          xml:
+            name: CCardId
+            wrapped: false
+        CCard:
+          type: array
+          items:
+            $ref: '#/components/schemas/CCard'
+          xml:
+            name: CCard
+            wrapped: false
         StartTime:
           $ref: '#/components/schemas/StartTime'
         FinishTime:
@@ -3208,6 +3700,8 @@ components:
           $ref: '#/components/schemas/CompetitorStatus'
         TeamSequence:
           $ref: '#/components/schemas/TeamSequence'
+        CourseLength:
+          $ref: '#/components/schemas/CourseLength'
         SplitTime:
           type: array
           items:
@@ -3241,6 +3735,10 @@ components:
     ResultList:
       type: object
       properties:
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
         ClassResult:
           type: array
           items:
@@ -3281,10 +3779,31 @@ components:
         name: ResultPosition
     Resultlists:
       type: object
+      properties:
+        ChampionshipResultlist:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChampionshipResultlist'
+          xml:
+            name: ChampionshipResultlist
+            wrapped: false
       xml:
         name: Resultlists
     Role:
       type: object
+      properties:
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
+        RoleTypeId:
+          $ref: '#/components/schemas/RoleTypeId'
+        RoleType:
+          $ref: '#/components/schemas/RoleType'
       xml:
         name: Role
     RoleType:
@@ -3330,6 +3849,9 @@ components:
     Route:
       type: object
       properties:
+        _text:
+          type: string
+          format: byte
         id:
           type: integer
           xml:
@@ -3376,14 +3898,14 @@ components:
           xml:
             attribute: true
       required:
-        - eventRaceId
         - id
-        - modifyTime
-        - personFirstName
+        - eventRaceId
         - personId
+        - personFirstName
         - personLastName
         - raceClassId
         - raceClassName
+        - modifyTime
       xml:
         name: Route
     RouteCount:
@@ -3446,6 +3968,7 @@ components:
           xml:
             name: Name
             wrapped: false
+          minItems: 1
         ShortName:
           type: array
           items:
@@ -3464,6 +3987,10 @@ components:
           $ref: '#/components/schemas/MaxNumber'
         EventId:
           $ref: '#/components/schemas/EventId'
+        ServiceType:
+          $ref: '#/components/schemas/ServiceType'
+        ServiceTypeId:
+          $ref: '#/components/schemas/ServiceTypeId'
         ServiceFee:
           type: array
           items:
@@ -3471,6 +3998,7 @@ components:
           xml:
             name: ServiceFee
             wrapped: false
+          minItems: 1
         ServiceRequest:
           type: array
           items:
@@ -3486,6 +4014,8 @@ components:
           $ref: '#/components/schemas/ModifiedBy'
       required:
         - EventId
+        - Name
+        - ServiceFee
         - ServiceId
       xml:
         name: Service
@@ -3534,6 +4064,18 @@ components:
       properties:
         ServiceRequestId:
           $ref: '#/components/schemas/ServiceRequestId'
+        ServiceId:
+          $ref: '#/components/schemas/ServiceId'
+        Service:
+          $ref: '#/components/schemas/Service'
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
         PersonResult:
           $ref: '#/components/schemas/PersonResult'
         ServiceRequestFee:
@@ -3582,6 +4124,21 @@ components:
         name: ServiceRequestId
     ServiceRequestList:
       type: object
+      properties:
+        ServiceRequestId:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceRequestId'
+          xml:
+            name: ServiceRequestId
+            wrapped: false
+        ServiceRequest:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceRequest'
+          xml:
+            name: ServiceRequest
+            wrapped: false
       xml:
         name: ServiceRequestList
     ServiceType:
@@ -3596,7 +4153,9 @@ components:
           xml:
             name: Name
             wrapped: false
+          minItems: 1
       required:
+        - Name
         - ServiceTypeId
       xml:
         name: ServiceType
@@ -3625,6 +4184,8 @@ components:
     SplitTime:
       type: object
       properties:
+        ControlCode:
+          $ref: '#/components/schemas/ControlCode'
         Time:
           $ref: '#/components/schemas/Time'
         sequence:
@@ -3642,6 +4203,20 @@ components:
           $ref: '#/components/schemas/StartNumber'
         BibNumber:
           $ref: '#/components/schemas/BibNumber'
+        CCardId:
+          type: array
+          items:
+            $ref: '#/components/schemas/CCardId'
+          xml:
+            name: CCardId
+            wrapped: false
+        CCard:
+          type: array
+          items:
+            $ref: '#/components/schemas/CCard'
+          xml:
+            name: CCard
+            wrapped: false
         StartTime:
           $ref: '#/components/schemas/StartTime'
         TeamSequence:
@@ -3676,6 +4251,10 @@ components:
     StartList:
       type: object
       properties:
+        EventId:
+          $ref: '#/components/schemas/EventId'
+        Event:
+          $ref: '#/components/schemas/Event'
         ClassStart:
           type: array
           items:
@@ -3800,9 +4379,6 @@ components:
           $ref: '#/components/schemas/OrganisationId'
         Organisation:
           $ref: '#/components/schemas/Organisation'
-      required:
-        - Organisation
-        - OrganisationId
       xml:
         name: SubOrganisation
     SubOrganisationType:
@@ -3812,9 +4388,6 @@ components:
           $ref: '#/components/schemas/OrganisationTypeId'
         OrganisationType:
           $ref: '#/components/schemas/OrganisationType'
-      required:
-        - OrganisationType
-        - OrganisationTypeId
       xml:
         name: SubOrganisationType
     TeamCompetitor:
@@ -3822,6 +4395,14 @@ components:
       properties:
         TeamCompetitorId:
           $ref: '#/components/schemas/TeamCompetitorId'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
+        OrganisationId:
+          $ref: '#/components/schemas/OrganisationId'
+        Organisation:
+          $ref: '#/components/schemas/Organisation'
         CCard:
           type: array
           items:
@@ -3876,6 +4457,9 @@ components:
           items:
             type: object
             properties:
+              _text:
+                type: number
+                format: double
               type:
                 type: string
                 enum:
@@ -3891,7 +4475,19 @@ components:
         Position:
           type: array
           items:
-            $ref: '#/components/schemas/Position'
+            type: object
+            properties:
+              _text:
+                type: integer
+              type:
+                type: string
+                enum:
+                  - Leg
+                  - Course
+                xml:
+                  attribute: true
+            required:
+              - type
           xml:
             name: Position
             wrapped: false
@@ -3954,6 +4550,34 @@ components:
       properties:
         TeamName:
           $ref: '#/components/schemas/TeamName'
+        OrganisationId:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrganisationId'
+          xml:
+            name: OrganisationId
+            wrapped: false
+        Organisation:
+          type: array
+          items:
+            $ref: '#/components/schemas/Organisation'
+          xml:
+            name: Organisation
+            wrapped: false
+        CountryId:
+          type: array
+          items:
+            $ref: '#/components/schemas/CountryId'
+          xml:
+            name: CountryId
+            wrapped: false
+        Country:
+          type: array
+          items:
+            $ref: '#/components/schemas/Country'
+          xml:
+            name: Country
+            wrapped: false
         BibNumber:
           $ref: '#/components/schemas/BibNumber'
         StartTime:
@@ -3996,6 +4620,34 @@ components:
       properties:
         TeamName:
           $ref: '#/components/schemas/TeamName'
+        OrganisationId:
+          type: array
+          items:
+            $ref: '#/components/schemas/OrganisationId'
+          xml:
+            name: OrganisationId
+            wrapped: false
+        Organisation:
+          type: array
+          items:
+            $ref: '#/components/schemas/Organisation'
+          xml:
+            name: Organisation
+            wrapped: false
+        CountryId:
+          type: array
+          items:
+            $ref: '#/components/schemas/CountryId'
+          xml:
+            name: CountryId
+            wrapped: false
+        Country:
+          type: array
+          items:
+            $ref: '#/components/schemas/Country'
+          xml:
+            name: Country
+            wrapped: false
         BibNumber:
           $ref: '#/components/schemas/BibNumber'
         StartTime:
@@ -4137,6 +4789,10 @@ components:
           $ref: '#/components/schemas/UserName'
         Password:
           $ref: '#/components/schemas/Password'
+        PersonId:
+          $ref: '#/components/schemas/PersonId'
+        Person:
+          $ref: '#/components/schemas/Person'
         ModifyDate:
           $ref: '#/components/schemas/ModifyDate'
         ModifiedBy:
@@ -4347,6 +5003,616 @@ components:
             wrapped: false
       xml:
         name: Extensions
+    IOFEventList:
+      type: object
+      xml:
+        name: EventList
+        namespace: 'http://www.orienteering.org/datastandard/3.0'
+      externalDocs:
+        url: 'https://github.com/international-orienteering-federation/datastandard-v3'
+      properties:
+        iofVersion:
+          type: string
+          xml:
+            attribute: true
+          enum:
+            - '3.0'
+        createTime:
+          type: string
+          format: date-time
+          xml:
+            attribute: true
+        creator:
+          type: string
+          xml:
+            attribute: true
+        Event:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFEvent'
+          xml:
+            name: Event
+            wrapped: false
+      required:
+        - iofVersion
+    IOFOrganisationList:
+      type: object
+      xml:
+        name: OrganisationList
+        namespace: 'http://www.orienteering.org/datastandard/3.0'
+      externalDocs:
+        url: 'https://github.com/international-orienteering-federation/datastandard-v3'
+      properties:
+        iofVersion:
+          type: string
+          xml:
+            attribute: true
+          enum:
+            - '3.0'
+        createTime:
+          type: string
+          format: date-time
+          xml:
+            attribute: true
+        creator:
+          type: string
+          xml:
+            attribute: true
+        Organisation:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFOrganisation'
+          xml:
+            name: Organisation
+            wrapped: false
+      required:
+        - iofVersion
+    IOFId:
+      type: object
+      xml:
+        name: Id
+      properties:
+        _text:
+          type: string
+        type:
+          type: string
+          xml:
+            attribute: true
+    IOFOrganisation:
+      type: object
+      xml:
+        name: Organisation
+      properties:
+        Id:
+          $ref: '#/components/schemas/IOFId'
+        Name:
+          type: string
+        ShortName:
+          type: string
+      required:
+        - Name
+    IOFEvent:
+      type: object
+      xml:
+        name: Event
+      properties:
+        Id:
+          $ref: '#/components/schemas/IOFId'
+        Name:
+          type: string
+        StartTime:
+          type: object
+          required:
+            - Date
+          properties:
+            Date:
+              type: string
+              format: date
+            Time:
+              type: string
+        EndTime:
+          type: object
+          required:
+            - Date
+          properties:
+            Date:
+              type: string
+              format: date
+            Time:
+              type: string
+        Race:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFRace'
+          xml:
+            name: Race
+            wrapped: false
+        Extensions:
+          $ref: '#/components/schemas/EventorExtensions'
+      required:
+        - Name
+    IOFRace:
+      type: object
+      xml:
+        name: Race
+      properties:
+        RaceNumber:
+          type: integer
+        Name:
+          type: string
+        StartTime:
+          type: object
+          required:
+            - Date
+          properties:
+            Date:
+              type: string
+              format: date
+            Time:
+              type: string
+        EndTime:
+          type: object
+          required:
+            - Date
+          properties:
+            Date:
+              type: string
+              format: date
+            Time:
+              type: string
+        Discipline:
+          type: array
+          items:
+            type: string
+          xml:
+            name: Discipline
+            wrapped: false
+        Extensions:
+          $ref: '#/components/schemas/EventorExtensions'
+      required:
+        - RaceNumber
+        - Name
+    IOFClass:
+      type: object
+      xml:
+        name: Class
+      properties:
+        Id:
+          $ref: '#/components/schemas/IOFId'
+        Name:
+          type: string
+        ShortName:
+          type: string
+      required:
+        - Name
+    IOFPerson:
+      type: object
+      xml:
+        name: Person
+      properties:
+        Id:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFId'
+          xml:
+            name: Id
+            wrapped: false
+        Name:
+          type: object
+          properties:
+            Family:
+              type: string
+            Given:
+              type: string
+          required:
+            - Family
+            - Given
+      required:
+        - Name
+    IOFSplitTime:
+      type: object
+      xml:
+        name: SplitTime
+      properties:
+        ControlCode:
+          type: string
+        Time:
+          type: number
+          format: double
+        status:
+          type: string
+          xml:
+            attribute: true
+          enum:
+            - OK
+            - Missing
+            - Additional
+      required:
+        - ControlCode
+    IOFStartList:
+      type: object
+      xml:
+        name: StartList
+        namespace: 'http://www.orienteering.org/datastandard/3.0'
+      externalDocs:
+        url: 'https://github.com/international-orienteering-federation/datastandard-v3'
+      properties:
+        iofVersion:
+          type: string
+          xml:
+            attribute: true
+          enum:
+            - '3.0'
+        createTime:
+          type: string
+          format: date-time
+          xml:
+            attribute: true
+        creator:
+          type: string
+          xml:
+            attribute: true
+        Event:
+          $ref: '#/components/schemas/IOFEvent'
+        ClassStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFClassStart'
+          xml:
+            name: ClassStart
+            wrapped: false
+      required:
+        - iofVersion
+        - Event
+    IOFClassStart:
+      type: object
+      xml:
+        name: ClassStart
+      properties:
+        Class:
+          $ref: '#/components/schemas/IOFClass'
+        PersonStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFPersonStart'
+          xml:
+            name: PersonStart
+            wrapped: false
+        TeamStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFTeamStart'
+          xml:
+            name: TeamStart
+            wrapped: false
+      required:
+        - Class
+    IOFTeamStart:
+      type: object
+      xml:
+        name: TeamStart
+      properties:
+        Name:
+          type: string
+        Organisation:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFOrganisation'
+          xml:
+            name: Organisation
+            wrapped: false
+        BibNumber:
+          type: string
+        TeamMemberStart:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFTeamMemberStart'
+          xml:
+            name: TeamMemberStart
+            wrapped: false
+    IOFPersonStart:
+      type: object
+      xml:
+        name: PersonStart
+      properties:
+        Person:
+          $ref: '#/components/schemas/IOFPerson'
+        Organisation:
+          $ref: '#/components/schemas/IOFOrganisation'
+        Start:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFStart'
+          xml:
+            name: Start
+            wrapped: false
+          minItems: 1
+      required:
+        - Start
+    IOFStart:
+      type: object
+      xml:
+        name: Start
+      properties:
+        raceNumber:
+          type: integer
+          xml:
+            attribute: true
+        BibNumber:
+          type: string
+        StartTime:
+          type: string
+          format: date-time
+    IOFTeamMemberRaceStart:
+      type: object
+      xml:
+        name: Start
+      properties:
+        Leg:
+          type: integer
+        LegOrder:
+          type: integer
+        raceNumber:
+          type: integer
+          xml:
+            attribute: true
+        BibNumber:
+          type: string
+        StartTime:
+          type: string
+          format: date-time
+    IOFTeamMemberStart:
+      type: object
+      xml:
+        name: TeamMemberStart
+      properties:
+        Person:
+          $ref: '#/components/schemas/IOFPerson'
+        Organisation:
+          $ref: '#/components/schemas/IOFOrganisation'
+        Start:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFTeamMemberRaceStart'
+          xml:
+            name: Start
+            wrapped: false
+          minItems: 1
+      required:
+        - Start
+    IOFResultList:
+      type: object
+      xml:
+        name: ResultList
+        namespace: 'http://www.orienteering.org/datastandard/3.0'
+      externalDocs:
+        url: 'https://github.com/international-orienteering-federation/datastandard-v3'
+      properties:
+        iofVersion:
+          type: string
+          xml:
+            attribute: true
+          enum:
+            - '3.0'
+        createTime:
+          type: string
+          format: date-time
+          xml:
+            attribute: true
+        creator:
+          type: string
+          xml:
+            attribute: true
+        Event:
+          $ref: '#/components/schemas/IOFEvent'
+        ClassResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFClassResult'
+          xml:
+            name: ClassResult
+            wrapped: false
+        status:
+          type: string
+          xml:
+            attribute: true
+          enum:
+            - Complete
+            - Delta
+            - Snapshot
+      required:
+        - iofVersion
+        - Event
+    IOFClassResult:
+      type: object
+      xml:
+        name: ClassResult
+      properties:
+        Class:
+          $ref: '#/components/schemas/IOFClass'
+        PersonResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFPersonResult'
+          xml:
+            name: PersonResult
+            wrapped: false
+        TeamResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFTeamResult'
+          xml:
+            name: TeamResult
+            wrapped: false
+      required:
+        - Class
+    IOFTeamResult:
+      type: object
+      xml:
+        name: TeamResult
+      properties:
+        Name:
+          type: string
+        Organisation:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFOrganisation'
+          xml:
+            name: Organisation
+            wrapped: false
+        BibNumber:
+          type: string
+        TeamMemberResult:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFTeamMemberResult'
+          xml:
+            name: TeamMemberResult
+            wrapped: false
+      required:
+        - Name
+    IOFPersonResult:
+      type: object
+      xml:
+        name: PersonResult
+      properties:
+        Person:
+          $ref: '#/components/schemas/IOFPerson'
+        Organisation:
+          $ref: '#/components/schemas/IOFOrganisation'
+        Result:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFResult'
+          xml:
+            name: Result
+            wrapped: false
+      required:
+        - Person
+    IOFResult:
+      type: object
+      xml:
+        name: Result
+      properties:
+        raceNumber:
+          type: integer
+          xml:
+            attribute: true
+        BibNumber:
+          type: string
+        StartTime:
+          type: string
+          format: date-time
+        FinishTime:
+          type: string
+          format: date-time
+        Time:
+          type: number
+          format: double
+        TimeBehind:
+          type: number
+          format: double
+        Position:
+          type: integer
+        Status:
+          type: string
+        SplitTime:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFSplitTime'
+          xml:
+            name: SplitTime
+            wrapped: false
+      required:
+        - Status
+    IOFTeamMemberRaceResult:
+      type: object
+      xml:
+        name: Result
+      properties:
+        Leg:
+          type: integer
+        LegOrder:
+          type: integer
+        raceNumber:
+          type: integer
+          xml:
+            attribute: true
+        BibNumber:
+          type: string
+        StartTime:
+          type: string
+          format: date-time
+        FinishTime:
+          type: string
+          format: date-time
+        Time:
+          type: number
+          format: double
+        TimeBehind:
+          type: array
+          items:
+            type: object
+            xml:
+              name: TimeBehind
+            properties:
+              _text:
+                type: number
+                format: double
+              type:
+                type: string
+                xml:
+                  attribute: true
+            required:
+              - type
+          xml:
+            name: TimeBehind
+            wrapped: false
+        Position:
+          type: array
+          items:
+            type: object
+            xml:
+              name: Position
+            properties:
+              _text:
+                type: integer
+              type:
+                type: string
+                xml:
+                  attribute: true
+            required:
+              - type
+          xml:
+            name: Position
+            wrapped: false
+        Status:
+          type: string
+        SplitTime:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFSplitTime'
+          xml:
+            name: SplitTime
+            wrapped: false
+      required:
+        - Status
+    IOFTeamMemberResult:
+      type: object
+      xml:
+        name: TeamMemberResult
+      properties:
+        Person:
+          $ref: '#/components/schemas/IOFPerson'
+        Organisation:
+          $ref: '#/components/schemas/IOFOrganisation'
+        Result:
+          type: array
+          items:
+            $ref: '#/components/schemas/IOFTeamMemberRaceResult'
+          xml:
+            name: Result
+            wrapped: false
 security:
   - ApiKeyAuth: []
 
@@ -4503,38 +5769,19 @@ paths:
           content:
             application/xml:
               schema:
-                type: string
-                description: |
-                  IOF XML 3.0 format. The IOF-defined structure follows the
-                  [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3)
-                  and is not duplicated here.
-
-                  Eventor-specific data is carried in `<Extensions>` elements
-                  (namespace `http://eventor.orientering.se/iofxmlextensions`,
-                  prefix `eventor:`) — see the `EventorExtensions` component
-                  schema for the supported children and their types.
-                example: |-
-                  <?xml version="1.0" encoding="utf-8"?>
-                  <EventList xmlns:eventor="http://eventor.orientering.se/iofxmlextensions" xmlns="http://www.orienteering.org/datastandard/3.0" iofVersion="3.0">
-                    <Event>
-                      <Id type="Eventor">23514</Id>
-                      <Name>OSI/GeoForm Rankingløp 1</Name>
-                      <Race>
-                        <RaceNumber>1</RaceNumber>
-                        <Discipline>Ultralong</Discipline>
-                        <Extensions>
-                          <eventor:EventRaceId type="Eventor">24332</eventor:EventRaceId>
-                          <eventor:StartListExists>true</eventor:StartListExists>
-                          <eventor:ResultListExists>true</eventor:ResultListExists>
-                          <eventor:Discipline>Foot</eventor:Discipline>
-                          <eventor:Discipline>MountainBike</eventor:Discipline>
-                          <eventor:Discipline>Ski</eventor:Discipline>
-                          <eventor:Discipline>Trail</eventor:Discipline>
-                          <eventor:Discipline>Indoor</eventor:Discipline>
-                          <eventor:LightCondition>DayAndNight</eventor:LightCondition>
-                        </Extensions>
-                      </Race>
+                $ref: '#/components/schemas/IOFEventList'
+              example: |-
+                <?xml version="1.0" encoding="utf-8"?>
+                <EventList xmlns:eventor="http://eventor.orientering.se/iofxmlextensions" xmlns="http://www.orienteering.org/datastandard/3.0" iofVersion="3.0">
+                  <Event>
+                    <Id type="Eventor">23514</Id>
+                    <Name>OSI/GeoForm Rankingløp 1</Name>
+                    <Race>
+                      <RaceNumber>1</RaceNumber>
+                      <Name>Race 1</Name>
+                      <Discipline>Ultralong</Discipline>
                       <Extensions>
+                        <eventor:EventRaceId type="Eventor">24332</eventor:EventRaceId>
                         <eventor:StartListExists>true</eventor:StartListExists>
                         <eventor:ResultListExists>true</eventor:ResultListExists>
                         <eventor:Discipline>Foot</eventor:Discipline>
@@ -4542,11 +5789,22 @@ paths:
                         <eventor:Discipline>Ski</eventor:Discipline>
                         <eventor:Discipline>Trail</eventor:Discipline>
                         <eventor:Discipline>Indoor</eventor:Discipline>
-                        <eventor:Attribute id="2">Ukas løype</eventor:Attribute>
-                        <eventor:Attribute id="3">Paratilbud</eventor:Attribute>
+                        <eventor:LightCondition>DayAndNight</eventor:LightCondition>
                       </Extensions>
-                    </Event>
-                  </EventList>
+                    </Race>
+                    <Extensions>
+                      <eventor:StartListExists>true</eventor:StartListExists>
+                      <eventor:ResultListExists>true</eventor:ResultListExists>
+                      <eventor:Discipline>Foot</eventor:Discipline>
+                      <eventor:Discipline>MountainBike</eventor:Discipline>
+                      <eventor:Discipline>Ski</eventor:Discipline>
+                      <eventor:Discipline>Trail</eventor:Discipline>
+                      <eventor:Discipline>Indoor</eventor:Discipline>
+                      <eventor:Attribute id="2">Ukas løype</eventor:Attribute>
+                      <eventor:Attribute id="3">Paratilbud</eventor:Attribute>
+                    </Extensions>
+                  </Event>
+                </EventList>
 
   /wrsevents:
     get:
@@ -4700,16 +5958,7 @@ paths:
           content:
             application/xml:
               schema:
-                type: string
-                description: |
-                  IOF XML 3.0 format. The IOF-defined structure follows the
-                  [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3)
-                  and is not duplicated here.
-
-                  Eventor-specific data is carried in `<Extensions>` elements
-                  (namespace `http://eventor.orientering.se/iofxmlextensions`,
-                  prefix `eventor:`) — see the `EventorExtensions` component
-                  schema for the supported children and their types.
+                $ref: '#/components/schemas/IOFEventList'
 
   /eventclasses:
     get:
@@ -4807,11 +6056,7 @@ paths:
           content:
             application/xml:
               schema:
-                type: string
-                description: |
-                  IOF XML 3.0 format. The IOF-defined structure follows the
-                  [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3)
-                  and is not duplicated here.
+                $ref: '#/components/schemas/IOFOrganisationList'
 
   /organisation/{id}:
     get:
@@ -5133,17 +6378,7 @@ paths:
           content:
             application/xml:
               schema:
-                type: string
-                description: |
-                  IOF XML 3.0 format. The IOF-defined structure follows the
-                  [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3)
-                  and is not duplicated here.
-
-                  The embedded `Event`/`Race` carries Eventor-specific data in
-                  `<Extensions>` elements (namespace
-                  `http://eventor.orientering.se/iofxmlextensions`, prefix
-                  `eventor:`) — see the `EventorExtensions` component schema for
-                  the supported children and their types.
+                $ref: '#/components/schemas/IOFStartList'
 
   /starts/person:
     get:
@@ -5294,17 +6529,7 @@ paths:
           content:
             application/xml:
               schema:
-                type: string
-                description: |
-                  IOF XML 3.0 format. The IOF-defined structure follows the
-                  [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3)
-                  and is not duplicated here.
-
-                  The embedded `Event`/`Race` carries Eventor-specific data in
-                  `<Extensions>` elements (namespace
-                  `http://eventor.orientering.se/iofxmlextensions`, prefix
-                  `eventor:`) — see the `EventorExtensions` component schema for
-                  the supported children and their types.
+                $ref: '#/components/schemas/IOFResultList'
 
   /results/person:
     get:
@@ -5493,6 +6718,17 @@ paths:
           application/xml:
             schema:
               $ref: '#/components/schemas/Competitor'
+            example: |
+              <Competitor>
+                <CompetitorId>12</CompetitorId>
+                <PersonId>1</PersonId>
+                <OrganisationId>2</OrganisationId>
+                <CCard>
+                  <CCardId>99999</CCardId>
+                  <PunchingUnitType value="SI"/>
+                </CCard>
+                <DisciplineId>3</DisciplineId>
+              </Competitor>
       responses:
         "200":
           description: XML element `Competitor`
@@ -5502,31 +6738,14 @@ paths:
                 $ref: '#/components/schemas/Competitor'
               example: |
                 <Competitor>
-                  <Person sex="F">
-                    <Id>1</Id>
-                    <Name>
-                      <Family>Schneider</Family>
-                      <Given>Stefanie</Given>
-                    </Name>
-                    <BirthDate>1986-11-12</BirthDate>
-                    <Nationality code="GER">Germany</Nationality>
-                  </Person>
-                  <Organisation>
-                    <Id>1</Id>
-                    <Name>Super Fast Orienteers</Name>
-                    <Country code="GBR">Great Britain</Country>
-                  </Organisation>
-                  <Organisation>
-                    <Id>2</Id>
-                    <Name>Bushmen OC</Name>
-                    <Country code="GBR">Great Britain</Country>
-                  </Organisation>
-                  <ControlCard punchingSystem="SI">99999</ControlCard>
-                  <ControlCard punchingSystem="Emit">88888</ControlCard>
-                  <Class>
-                    <Id>3</Id>
-                    <Name>Men Open</Name>
-                  </Class>
+                  <CompetitorId>12</CompetitorId>
+                  <PersonId>1</PersonId>
+                  <OrganisationId>2</OrganisationId>
+                  <CCard>
+                    <CCardId>99999</CCardId>
+                    <PunchingUnitType value="SI"/>
+                  </CCard>
+                  <DisciplineId>3</DisciplineId>
                 </Competitor>
 
   /memberships:
@@ -5619,7 +6838,7 @@ paths:
               $ref: '#/components/schemas/StartList'
       responses:
         '200':
-          description: XML element `StartList`
+          description: XML element `ImportStartListResult`
           content:
             application/xml:
               schema:
@@ -5643,13 +6862,13 @@ paths:
                     <SplitTimeListUrl>http://obasen.orientering.se/winsplits/online/no/default.asp?page=classes&amp;databaseId=76549</SplitTimeListUrl>
                   </ImportResultListResult>
       requestBody:
-        description: XML element `ResultList`
+        description: IOF XML 3.0 `ResultList`
         required: true
         content:
           application/xml:
             schema:
-              type: string
-              example: |
+              $ref: '#/components/schemas/IOFResultList'
+            example: |
                 <?xml version="1.0" encoding="UTF-8"?>
                 <ResultList xmlns="http://www.orienteering.org/datastandard/3.0"
                             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
