@@ -36,11 +36,25 @@ The endpoints that are not available on every instance are:
 All other endpoints are common to all four instances, including the IOF XML 3.0 variants (`/events/iofxml`, `/event/iofxml/{eventId}`, `/organisations/iofxml`, `/starts/event/iofxml`, `/results/event/iofxml`).
 Note that some of the IOF XML endpoints are not listed on every instance's `/api/documentation` page even though they work — the OpenAPI spec is the more complete reference.
 
-The IOF XML bodies follow the [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3) and are not duplicated in this spec; the Eventor-specific elements that appear inside `<Extensions>` (namespace `http://eventor.orientering.se/iofxmlextensions`) are documented under the `EventorExtensions` component schema.
+## XML schemas
+
+Eventor's native XML and IOF XML 3.0 use some of the same element names with different structures. For example, `GET /results/event` uses `ResultList`, while `GET /results/event/iofxml` and `POST /import/resultlist` use `IOFResultList`.
+
+The native schemas come from [Eventor's published XSD](https://eventor.orientering.se/api/schema), checked in as [schema.xsd](./schema.xsd). Alternatives in a choice appear as individually optional properties. For example, a `Competitor` can contain either `PersonId` or `Person`. Repeated children appear as unwrapped arrays. Use the XSD for ordering and choice constraints. Individual Eventor instances can differ from the published schema.
+
+The `IOF` components describe the message roots and common fields in events, organisations, start lists and results. The [IOF datastandard-v3 XSD](https://github.com/international-orienteering-federation/datastandard-v3) defines the full format. The `EventorExtensions` schema documents Eventor-specific children of `<Extensions>` on events and races.
+
+To regenerate the schemas and run the tests from the repository root, install `xmlschema` and `PyYAML` in your Python environment, then run
+
+```sh
+python3 generate_schemas.py --update
+python3 -m unittest discover -s test
+sh test/api-spec_validation_test.sh
+```
 
 ## See also
 
-- All data returned from the API is specified in IOF XSD v3, see this and JSON version of the same spec in [orienteering-oss/iof-orienteering-data-schemas](https://github.com/orienteering-oss/iof-orienteering-data-schemas)
+- IOF XML 3.0 and its JSON Schema equivalent: [orienteering-oss/iof-orienteering-data-schemas](https://github.com/orienteering-oss/iof-orienteering-data-schemas)
 - Java helper library for converting XML from Eventor to JSON objects (and back): [orienteering-oss/iof-xml](https://github.com/orienteering-oss/iof-xml)
 - Typed ReScript, JavaScript, and TypeScript client for the native Eventor and IOF XML endpoints: [mikaello/rescript-eventor](https://github.com/mikaello/rescript-eventor)
 - ReScript and TypeScript parser for IOF XML 3.0: [mikaello/rescript-iof-xml](https://github.com/mikaello/rescript-iof-xml)
